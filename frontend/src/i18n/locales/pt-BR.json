@@ -1,0 +1,19 @@
+{
+  "app": {
+    "name": "WhatsApp Inbox"
+  },
+  "common": {
+    "loading": "Carregando..."
+  },
+  "health": {
+    "ok": "Sistema operacional"
+  },
+  "theme": {
+    "dark": "Modo escuro",
+    "light": "Modo claro"
+  },
+  "errors": {
+    "network": "Erro de conexão com o servidor.",
+    "unauthorized": "Sessão expirada. Faça login novamente."
+  }
+}
