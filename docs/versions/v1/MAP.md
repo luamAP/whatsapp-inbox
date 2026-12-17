@@ -23,3 +23,12 @@ Voltar ao mapa pai: [`../MAP.md`](../MAP.md)
 | [`etapa1/SPEC.md`](etapa1/SPEC.md) | Aprovado | Levantamento de requisitos (`RF-01`..`RF-07`, `RNF-01`..`RNF-06`), contratos HTTP/POO/Frontend, critérios de aceite e 5 lacunas para decisão humana. |
 | [`etapa1/DECISIONS.md`](etapa1/DECISIONS.md) | Aprovado | Base única de implementação (`docker-compose.yml`, `.env.example`, `backend/`, `frontend/`), plano de testes (`pytest` + `Vitest`), propriedade de arquivos e checklist do Gate (`AGENTS.md` §3.2.3). |
 | [`etapa1/REPORT.md`](etapa1/REPORT.md) | Concluído | Relatório final verificado da Etapa 1 (6/6 containers `healthy`, `pytest` `17/17` verdes, `Vitest` `10/10` verdes e build Vite sem erros). |
+
+---
+
+### `etapa2/` — Autenticação JWT, Perfis (`Admin` x `Atendente`), Equipes, Zimbra SMTP, Disponibilidade e OpenAPI
+
+| Arquivo | Status | Conteúdo |
+|---|---|---|
+| [`etapa2/SPEC.md`](etapa2/SPEC.md) | Aprovado | Requisitos revisados (`RF-01`..`RF-11`, `RNF-01`..`RNF-06`): login por `email` + `username` interno, inatividade no Redis, código OTP por e-mail, `TokenStorage`, RBAC fechado e 2 confirmações finais. |
+| [`etapa2/DECISIONS.md`](etapa2/DECISIONS.md) | Aprovado | Base única de implementação (`accounts`, `core`, `frontend`), `SessionAwareJWTAuthentication`, `PasswordResetCode`, `TokenStorage`, `Team`/`TeamMembership` (`D-01`), `drf-spectacular` (`D-06`), plano de testes e Gate. |
