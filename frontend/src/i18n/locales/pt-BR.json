@@ -14,6 +14,43 @@
   },
   "errors": {
     "network": "Erro de conexão com o servidor.",
-    "unauthorized": "Sessão expirada. Faça login novamente."
+    "unauthorized": "Sessão expirada. Faça login novamente.",
+    "session_inactivity_expired": "Sessão encerrada por inatividade. Faça login novamente."
+  },
+  "auth": {
+    "login": "Entrar",
+    "logout": "Sair",
+    "email": "E-mail",
+    "password": "Senha",
+    "forgotPassword": "Esqueci minha senha",
+    "resetPassword": "Redefinir senha",
+    "verificationCode": "Código de verificação",
+    "newPassword": "Nova senha",
+    "codeSent": "Se o e-mail estiver cadastrado, enviaremos um código de verificação."
+  },
+  "profile": {
+    "title": "Meu perfil",
+    "username": "Nome de usuário",
+    "displayName": "Nome de exibição",
+    "signature": "Assinatura",
+    "changePassword": "Alterar senha"
+  },
+  "availability": {
+    "ONLINE": "Online",
+    "BUSY": "Ocupado",
+    "OFFLINE": "Offline"
+  },
+  "security": {
+    "expireOnTabClose": "Encerrar sessão ao fechar a aba",
+    "inactivityTimeoutMinutes": "Tempo de inatividade (minutos)"
+  },
+  "agents": {
+    "title": "Atendentes",
+    "activate": "Ativar",
+    "deactivate": "Desativar"
+  },
+  "teams": {
+    "title": "Equipes",
+    "members": "Membros"
   }
 }

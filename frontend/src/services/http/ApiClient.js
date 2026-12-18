@@ -11,6 +11,14 @@ export class ApiError extends Error {
   }
 }
 
+export const DEFAULT_AUTH_EXCLUDED_ENDPOINTS = [
+  "/v1/auth/login/",
+  "/v1/auth/refresh/",
+  "/v1/auth/password-reset/",
+  "/v1/auth/password-reset/verify/",
+  "/v1/auth/password-reset/confirm/",
+];
+
 export class ApiClient {
   constructor({
     baseURL = env.apiBaseUrl,
@@ -19,12 +27,14 @@ export class ApiClient {
     onTokensUpdated = () => {},
     onAuthFailure = () => {},
     refreshEndpoint = "/v1/auth/refresh/",
+    authExcludedEndpoints = DEFAULT_AUTH_EXCLUDED_ENDPOINTS,
   } = {}) {
     this.getAccessToken = getAccessToken;
     this.getRefreshToken = getRefreshToken;
     this.onTokensUpdated = onTokensUpdated;
     this.onAuthFailure = onAuthFailure;
     this.refreshEndpoint = refreshEndpoint;
+    this.authExcludedEndpoints = authExcludedEndpoints;
     this._refreshPromise = null;
 
     this.client = axios.create({
@@ -53,9 +63,18 @@ export class ApiClient {
         const originalRequest = error?.config;
         const status = error?.response?.status ?? 0;
         const requestUrl = originalRequest?.url || "";
-        const isRefreshEndpoint = requestUrl.includes(this.refreshEndpoint);
+        const apiError = this._toApiError(error);
 
-        if (status === 401 && originalRequest && !originalRequest._retry && !isRefreshEndpoint) {
+        if (status === 401 && apiError.code === "session_inactivity_expired") {
+          this.onAuthFailure?.(apiError);
+          return Promise.reject(apiError);
+        }
+
+        const isExcludedEndpoint =
+          requestUrl.includes(this.refreshEndpoint) ||
+          this.authExcludedEndpoints.some((endpoint) => requestUrl.includes(endpoint));
+
+        if (status === 401 && originalRequest && !originalRequest._retry && !isExcludedEndpoint) {
           originalRequest._retry = true;
 
           try {
@@ -73,13 +92,13 @@ export class ApiClient {
 
             return this.client(originalRequest);
           } catch (refreshError) {
-            const apiError = this._toApiError(refreshError);
-            this.onAuthFailure?.(apiError);
-            return Promise.reject(apiError);
+            const refreshApiError = this._toApiError(refreshError);
+            this.onAuthFailure?.(refreshApiError);
+            return Promise.reject(refreshApiError);
           }
         }
 
-        return Promise.reject(this._toApiError(error));
+        return Promise.reject(apiError);
       }
     );
   }
@@ -129,6 +148,11 @@ export class ApiClient {
 
   async post(path, data = {}, config = {}) {
     const response = await this.client.post(path, data, config);
+    return response.data;
+  }
+
+  async put(path, data = {}, config = {}) {
+    const response = await this.client.put(path, data, config);
     return response.data;
   }
 
