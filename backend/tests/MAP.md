@@ -18,3 +18,4 @@ Voltar ao mapa pai: [`../MAP.md`](../MAP.md)
 | [`etapa1/test_accounts_and_apps.py`](etapa1/test_accounts_and_apps.py) | `AUTH_USER_MODEL == "accounts.User"`, 7 apps em `INSTALLED_APPS`, `manage.py check` e `makemigrations --check --dry-run`. |
 | [`etapa1/test_infra_hygiene.py`](etapa1/test_infra_hygiene.py) | Integridade de `.env.example`, `.gitignore` e `docker-compose.yml` (6 serviços, `BACKEND_PORT=8073`, sem bind `5432`/`6379`, rede `evolutionapi_default`). |
 | [`etapa1/`](etapa1/MAP.md) | Subpasta com mapa secundário local. |
+| [`etapa2/`](etapa2/MAP.md) | Subpasta com mapa secundário local. |

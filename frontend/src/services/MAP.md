@@ -10,4 +10,4 @@ Voltar ao mapa pai: [`../MAP.md`](../MAP.md)
 
 | Caminho | Tipo | Descrição |
 |---|---|---|
-| [`http/`](http/) | Pasta | Subpasta do projeto. |
+| [`http/`](http/MAP.md) | Pasta | Subpasta do projeto. |

@@ -16,6 +16,7 @@ Voltar ao mapa pai: [`../MAP.md`](../MAP.md)
 | `router/` | Pasta | Instância `createRouter` (`index.js`) e definição inicial de rotas (`routes.js`). |
 | `services/http/ApiClient.js` | Arquivo | Cliente Axios com `ApiError`, interceptors JWT, refresh *single-flight* e `postMultipart`. |
 | `stores/ui.store.js` | Arquivo | Store Pinia `useUiStore` (`STORAGE_KEY = "whatsapp_inbox_theme"`, `dark`/`light`, `document.documentElement.classList`). |
-| `tests/` | Pasta | Suíte `Vitest` (`10` testes): `setup.js`, `i18n.spec.js`, `ui.store.spec.js` e `apiClient.spec.js`. |
+| [`tests/`](tests/MAP.md) | Pasta | Suíte `Vitest` (`10` testes): `setup.js`, `i18n.spec.js`, `ui.store.spec.js` e `apiClient.spec.js`. |
 | [`assets/`](assets/MAP.md) | Pasta | Subpasta com mapa secundário local. |
 | [`services/`](services/MAP.md) | Pasta | Subpasta com mapa secundário local. |
+| [`composables/`](composables/) | Pasta | Subpasta do projeto. |
