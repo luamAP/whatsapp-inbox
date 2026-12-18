@@ -65,3 +65,11 @@ Estas regras são obrigatórias para qualquer agente (principal, subagente ou wo
 5. **`REPORT.md` (Relatório de Encerramento da Etapa):**
    - Gerado somente após os testes do subagente estarem 100% verdes e os mapas atualizados.
    - Deve conter apenas fatos verificados: o que foi implementado, lista de arquivos criados/alterados, decisões efetivadas e eventuais desvios aprovados de `DECISIONS.md`, comandos e resultados reais dos testes executados pelo subagente, problemas encontrados e soluções aplicadas, pendências para próximas etapas e confirmação de atualização de `MAP.md` e submapas.
+
+---
+
+## 4. Comandos Entregues ao Usuário para Execução Manual
+
+1. **Completos e fiéis à fonte:** ao sugerir comandos (ex.: management commands), copie-os do código ou do `REPORT.md` com **todos** os parâmetros obrigatórios (ex.: `create_initial_admin` exige `--email`, `--username` e `--password` para criar).
+2. **Uma linha para código inline:** comandos com `python -c "..."` ou `manage.py shell -c "..."` devem ser entregues em **uma única linha** (quebras/indentação ao colar geram `IndentationError`).
+3. **Sem segredos:** use placeholders (`"<SENHA_SEGURA>"`) e nunca peça para exibir valores de `.env`; para conferir variáveis, imprima apenas presença/tamanho (ex.: `bool(...)`, `len(...)`).
