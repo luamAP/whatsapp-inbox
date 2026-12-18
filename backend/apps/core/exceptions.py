@@ -14,3 +14,11 @@ class ValidationDomainError(DomainError):
 
 class PermissionDeniedError(DomainError):
     """Raised when an actor lacks permission for a domain action."""
+
+
+class NotFoundDomainError(DomainError):
+    """Raised when a requested domain entity does not exist."""
+
+
+class AuthenticationDomainError(DomainError):
+    """Raised when authentication or session validation fails."""
